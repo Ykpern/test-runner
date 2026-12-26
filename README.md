@@ -8,20 +8,30 @@ A test harness should reveal the difference between an assertion failure and a t
 
 The isolated runner starts test scripts in subprocesses with a per-test timeout and captures outcome data. Its scenario creates controlled passing, failing and slow cases. The sharding module assigns synthetic duration estimates to the least-loaded worker using a heap; estimates are not measured benchmark timings.
 
+### Test execution and shard planning
+
+The actual runner distinguishes pass, failure and timeout. The separate sharding experiment assigns cases using duration estimates rather than measured runtimes.
+
 ```mermaid
 flowchart TD
-    A["Test cases and timeout"]
-    B["Execute isolated test scripts"]
-    C["Plan duration-aware shards"]
-    D["Pass fail timeout and shard report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Demo test cases and timeout"] --> B["Launch each test subprocess"]
+    B --> C{"Process exceeded timeout?"}
+    C -->|Yes| D["Record timeout"]
+    C -->|No| E{"Exit code is zero?"}
+    E -->|Yes| F["Record pass"]
+    E -->|No| G["Record failure"]
+    D --> H["Execution results"]
+    F --> H
+    G --> H
+    A --> I["Sort cases by estimated duration"]
+    I --> J["Pick least-loaded worker from heap"]
+    J --> K["Assign next case and update worker load"]
+    K --> L{"Cases remain?"}
+    L -->|Yes| J
+    L -->|No| M["Estimated shard makespan"]
+    H --> N["Combined test report"]
+    M --> N
 ```
-
-The two branches use the same input. `test_sharding.py` contributes its own findings to the report assembled by `test_suite_report.py`, so the results can be inspected side by side.
 
 ## Getting started
 
