@@ -1,0 +1,24 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "cases": [
+        "pass",
+        "fail",
+        "slow"
+      ],
+      "timeout": 0.6
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "cases": [
+        "pass",
+        "fail",
+        "slow"
+      ],
+      "timeout": 0.6
+    }
+  }
+]
