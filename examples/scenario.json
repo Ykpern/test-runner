@@ -1,0 +1,8 @@
+{
+  "cases": [
+    "pass",
+    "fail",
+    "slow"
+  ],
+  "timeout": 0.6
+}
